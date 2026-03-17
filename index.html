@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="매일 조금씩, 발레 — eungiselle의 취미발레 브이로그">
+  <meta property="og:title" content="eungiselle — 매일 조금씩, 발레">
+  <meta property="og:description" content="A little ballet, every day. 취미발레 브이로그 · 발레복 · 일상">
+  <meta property="og:image" content="<!-- TODO: Replace with actual photo URL -->">
+  <meta property="og:type" content="website">
+  <title>eungiselle — 매일 조금씩, 발레</title>
+  <link rel="icon" type="image/png" href="download.png">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Sans+KR:wght@300;400;500&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --moonlit:    #F4F6FF;
+      --periwinkle: #C8D4F0;
+      --haze:       #9BAEE0;
+      --blush:      #E8C2D4;
+      --midnight:   #1E2340;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 300;
+      color: var(--midnight);
+      background: linear-gradient(-45deg, #C8D4F0, #E8C2D4, #D4C8F0, #BFC8EC);
+      background-size: 400% 400%;
+      animation: gradientDrift 60s ease infinite;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientDrift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ── GLASS ── */
+    .glass {
+      background: rgba(255,255,255,0.58);
+      border: 1px solid rgba(255,255,255,0.45);
+      border-radius: 20px;
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      box-shadow: 0 8px 32px rgba(155,174,224,0.18);
+    }
+
+    /* ── FLOATING NAV ── */
+    nav {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      background: rgba(255,255,255,0.65);
+      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: 999px;
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      padding: 10px 24px;
+      box-shadow: 0 4px 24px rgba(155,174,224,0.2);
+    }
+    nav.visible { opacity: 1; pointer-events: auto; }
+    nav ul { display: flex; gap: 24px; list-style: none; }
+    nav a {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 0.07em;
+      color: rgba(30,35,64,0.6);
+      text-decoration: none;
+      transition: color 0.25s;
+    }
+    nav a:hover { color: var(--midnight); }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+      padding: 80px 0;
+    }
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 32px;
+      text-align: center;
+      color: var(--midnight);
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 300;
+      font-size: 14px;
+      color: rgba(30,35,64,0.5);
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    /* ── HERO ── */
+    header {
+      height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      padding: 0 24px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 500;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(30,35,64,0.4);
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(52px, 9vw, 88px);
+      color: var(--midnight);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .hero-tagline {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 36px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .hero-tagline-kr {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: clamp(17px, 2.5vw, 22px);
+      color: rgba(30,35,64,0.7);
+      letter-spacing: 0.03em;
+    }
+    .hero-tagline-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: clamp(13px, 1.8vw, 16px);
+      color: rgba(30,35,64,0.4);
+      letter-spacing: 0.04em;
+    }
+    .hero-icons {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+    }
+    .hero-icons a {
+      color: var(--haze);
+      transition: color 0.25s ease, transform 0.25s ease;
+      display: flex;
+      align-items: center;
+    }
+    .hero-icons a:hover {
+      color: var(--midnight);
+      transform: scale(1.12);
+    }
+
+    .hero-visible .hero-eyebrow { opacity: 1; transform: translateY(0); }
+    .hero-visible .hero-name    { opacity: 1; transform: translateY(0); }
+    .hero-visible .hero-tagline { opacity: 1; transform: translateY(0); }
+    .hero-visible .hero-icons   { opacity: 1; }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 300;
+      font-size: 13px;
+      color: rgba(30,35,64,0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      animation: bob 2.2s ease-in-out infinite;
+      text-decoration: none;
+    }
+    @keyframes bob {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(7px); }
+    }
+
+    /* ── ABOUT ── */
+    #소개 .glass {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 44px 52px;
+    }
+    .about-body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 1.9;
+      color: rgba(30,35,64,0.78);
+      white-space: pre-line;
+    }
+    .about-body em {
+      font-style: normal;
+      color: var(--midnight);
+      font-weight: 400;
+    }
+    .about-divider {
+      border: none;
+      border-top: 1px solid rgba(155,174,224,0.3);
+      margin: 28px 0;
+    }
+    .about-keywords {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 300;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: rgba(30,35,64,0.42);
+      text-align: center;
+    }
+
+    /* ── CHANNELS ── */
+    .channel-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .channel-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .channel-card {
+      display: flex;
+      flex-direction: column;
+      padding: 28px 26px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      min-height: 160px;
+    }
+    .channel-card:hover {
+      transform: translateY(-5px) scale(1.01);
+      border-color: var(--blush);
+      box-shadow: 0 16px 48px rgba(232,194,212,0.28);
+    }
+    .channel-card-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .channel-icon { color: var(--haze); flex-shrink: 0; }
+    .channel-platform {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 500;
+      font-size: 14px;
+      color: var(--midnight);
+    }
+    .channel-handle {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: 20px;
+      color: var(--midnight);
+      margin-bottom: 8px;
+    }
+    .channel-desc {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 300;
+      font-size: 13px;
+      color: rgba(30,35,64,0.58);
+      line-height: 1.6;
+      flex: 1;
+    }
+    .channel-cta {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 500;
+      font-size: 12px;
+      color: var(--haze);
+      margin-top: 16px;
+      transition: color 0.25s;
+    }
+    .channel-card:hover .channel-cta { color: var(--midnight); }
+
+    /* ── VIDEOS ── */
+    .video-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .video-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .video-card {
+      display: block;
+      overflow: hidden;
+      color: inherit;
+      text-decoration: none;
+      border-radius: 16px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .video-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--blush);
+      box-shadow: 0 16px 40px rgba(155,174,224,0.24);
+    }
+    .video-shell {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: rgba(30,35,64,0.14);
+    }
+    .video-shell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .video-shell::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(30,35,64,0.02) 0%, rgba(30,35,64,0.36) 100%);
+      pointer-events: none;
+    }
+    .video-card:hover .video-shell img {
+      transform: scale(1.04);
+    }
+    .video-play {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(30,35,64,0.38);
+      color: rgba(255,255,255,0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 500;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+    .video-meta {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .video-title {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      color: var(--midnight);
+      line-height: 1.55;
+    }
+    .video-sub {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 300;
+      font-size: 12px;
+      color: rgba(30,35,64,0.52);
+    }
+
+    /* ── TAGS ── */
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .tag {
+      background: rgba(255,255,255,0.45);
+      border: 1px solid rgba(232,194,212,0.55);
+      border-radius: 999px;
+      padding: 7px 18px;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      color: var(--midnight);
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.5s ease, transform 0.4s ease, border-color 0.12s ease-out, background 0.12s ease-out, color 0.12s ease-out, box-shadow 0.12s ease-out;
+    }
+    .tag:hover,
+    .tag:focus-visible {
+      background: rgba(255,255,255,0.62);
+      border-color: rgba(232,194,212,0.9);
+      color: var(--midnight);
+      box-shadow: 0 8px 20px rgba(232,194,212,0.18);
+      outline: none;
+    }
+    .tag.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── CONTACT ── */
+    #문의 .glass {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 44px 52px;
+      text-align: center;
+    }
+    .contact-body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 1.85;
+      color: rgba(30,35,64,0.7);
+      margin-bottom: 24px;
+    }
+    .contact-email {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: 24px;
+      color: var(--midnight);
+      text-decoration: none;
+      transition: color 0.25s ease;
+      display: block;
+      margin-bottom: 20px;
+    }
+    .contact-email:hover {
+      color: rgba(30,35,64,0.5);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .contact-note {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 300;
+      font-size: 12px;
+      color: rgba(30,35,64,0.38);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 48px 24px 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+    .footer-icons {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+    .footer-icons a {
+      color: rgba(30,35,64,0.32);
+      transition: color 0.25s ease;
+      display: flex;
+    }
+    .footer-icons a:hover { color: rgba(30,35,64,0.7); }
+    .footer-copy {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 300;
+      font-size: 12px;
+      color: rgba(30,35,64,0.32);
+    }
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: 15px;
+      color: rgba(30,35,64,0.22);
+      letter-spacing: 0.03em;
+    }
+    .footer-top {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 300;
+      font-size: 12px;
+      color: rgba(30,35,64,0.32);
+      text-decoration: none;
+      transition: color 0.25s;
+      margin-top: 4px;
+    }
+    .footer-top:hover { color: var(--midnight); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 480px) {
+      #소개 .glass, #문의 .glass { padding: 28px 24px; }
+      .channel-card { padding: 22px 20px; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FLOATING NAV -->
+  <nav id="floatingNav">
+    <ul>
+      <li><a href="#소개">소개</a></li>
+      <li><a href="#채널">채널</a></li>
+      <li><a href="#영상">영상</a></li>
+      <li><a href="#문의">문의</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header id="heroSection">
+    <span class="hero-eyebrow">취미발레 · ballet</span>
+    <h1 class="hero-name">eungiselle</h1>
+    <div class="hero-tagline">
+      <span class="hero-tagline-kr">매일 조금씩, 발레</span>
+      <span class="hero-tagline-en">A little ballet, every day.</span>
+    </div>
+    <div class="hero-icons">
+      <!-- YouTube -->
+      <a href="https://www.youtube.com/@eungiselle" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/>
+        </svg>
+      </a>
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/eungiselle" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+        </svg>
+      </a>
+      <!-- TikTok -->
+      <a href="https://www.tiktok.com/@eungiselle" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/>
+        </svg>
+      </a>
+      <!-- Blog -->
+      <a href="https://m.blog.naver.com/liveyourdreams" target="_blank" rel="noopener noreferrer" aria-label="Blog">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+        </svg>
+      </a>
+    </div>
+    <a href="#소개" class="scroll-cue" aria-label="아래로 스크롤">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </a>
+  </header>
+
+  <main>
+
+    <!-- ABOUT -->
+    <section id="소개">
+      <div class="container">
+        <h2 class="section-heading">소개</h2>
+        <div class="glass">
+          <p class="about-body">안녕하세요, 응이예요 🩰
+발레를 시작한 지 꽤 됐지만, 여전히 매일 조금씩 나아가고 있어요.
+<em>잘하는 것보다 꾸준히 하는 것—</em>
+그게 저의 발레예요.
+
+직장인으로 바쁜 일상 속에서도 발레복을 입고,
+클래스에 가고, 토슈즈를 신는 그 시간들을 기록하고 있어요.</p>
+          <hr class="about-divider">
+          <p class="about-keywords">취미발레 · 발레복 · 브이로그 · 직장인 일상 · 토슈즈</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHANNELS -->
+    <section id="채널">
+      <div class="container">
+        <h2 class="section-heading">채널</h2>
+        <p class="section-sub">응이를 만날 수 있는 곳들이에요</p>
+        <div class="channel-grid">
+
+          <a href="https://www.youtube.com/@eungiselle" target="_blank" rel="noopener noreferrer" class="glass channel-card">
+            <div class="channel-card-top">
+              <span class="channel-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/>
+                </svg>
+              </span>
+              <span class="channel-platform">YouTube</span>
+            </div>
+            <div class="channel-handle">@eungiselle</div>
+            <div class="channel-desc">발레 브이로그 · 일상 · 수업 영상</div>
+            <div class="channel-cta">방문하기 →</div>
+          </a>
+
+          <a href="https://www.instagram.com/eungiselle" target="_blank" rel="noopener noreferrer" class="glass channel-card">
+            <div class="channel-card-top">
+              <span class="channel-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+                </svg>
+              </span>
+              <span class="channel-platform">Instagram</span>
+            </div>
+            <div class="channel-handle">@eungiselle</div>
+            <div class="channel-desc">발레복 코디 · 일상 사진 · 스튜디오 일기</div>
+            <div class="channel-cta">방문하기 →</div>
+          </a>
+
+          <a href="https://www.tiktok.com/@eungiselle" target="_blank" rel="noopener noreferrer" class="glass channel-card">
+            <div class="channel-card-top">
+              <span class="channel-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/>
+                </svg>
+              </span>
+              <span class="channel-platform">TikTok</span>
+            </div>
+            <div class="channel-handle">@eungiselle</div>
+            <div class="channel-desc">짧은 발레 클립 · 일상 숏폼</div>
+            <div class="channel-cta">방문하기 →</div>
+          </a>
+
+          <a href="https://m.blog.naver.com/liveyourdreams" target="_blank" rel="noopener noreferrer" class="glass channel-card">
+            <div class="channel-card-top">
+              <span class="channel-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                </svg>
+              </span>
+              <span class="channel-platform">네이버 블로그</span>
+            </div>
+            <div class="channel-handle">liveyourdreams</div>
+            <div class="channel-desc">발레 일기 · 취미 기록 · 일상 글</div>
+            <div class="channel-cta">방문하기 →</div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEOS -->
+    <section id="영상">
+      <div class="container">
+        <h2 class="section-heading">최신 영상</h2>
+        <p class="section-sub">YouTube에서 가장 최근 올라온 영상들이에요</p>
+        <div class="video-grid">
+          <a class="glass video-card" href="https://www.youtube.com/watch?v=gimr1CupaHQ" target="_blank" rel="noopener noreferrer" aria-label="오랜만의 토슈즈 수업 영상 보기">
+            <div class="video-shell">
+              <img src="https://i.ytimg.com/vi/gimr1CupaHQ/hqdefault.jpg" alt="오랜만의 토슈즈 수업 썸네일" loading="lazy">
+              <span class="video-play" aria-hidden="true">▶ Watch</span>
+            </div>
+            <div class="video-meta">
+              <span class="video-title">오랜만의 토슈즈 수업</span>
+              <span class="video-sub">Recent hobby ballet vlog</span>
+            </div>
+          </a>
+          <a class="glass video-card" href="https://www.youtube.com/watch?v=_HrxVJFHatU" target="_blank" rel="noopener noreferrer" aria-label="10kg 감량 후 발레 브이로그 영상 보기">
+            <div class="video-shell">
+              <img src="https://i.ytimg.com/vi/_HrxVJFHatU/hqdefault.jpg" alt="10kg 감량 후 발레 브이로그 썸네일" loading="lazy">
+              <span class="video-play" aria-hidden="true">▶ Watch</span>
+            </div>
+            <div class="video-meta">
+              <span class="video-title">10kg 감량 후 발레 브이로그</span>
+              <span class="video-sub">Progress, routine, and consistency</span>
+            </div>
+          </a>
+          <a class="glass video-card" href="https://www.youtube.com/watch?v=Q2QNDWMv0j8" target="_blank" rel="noopener noreferrer" aria-label="토슈즈 부수기 꿀팁 영상 보기">
+            <div class="video-shell">
+              <img src="https://i.ytimg.com/vi/Q2QNDWMv0j8/hqdefault.jpg" alt="토슈즈 부수기 꿀팁 썸네일" loading="lazy">
+              <span class="video-play" aria-hidden="true">▶ Watch</span>
+            </div>
+            <div class="video-meta">
+              <span class="video-title">토슈즈 부수기 꿀팁</span>
+              <span class="video-sub">Pointe shoes guide and essentials</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAGS -->
+    <section id="태그">
+      <div class="container">
+        <h2 class="section-heading">활동 태그</h2>
+        <p class="section-sub">매일의 발레를 담은 키워드들</p>
+        <div class="tag-cloud" id="tagCloud">
+          <a class="tag" href="https://www.youtube.com/@eungiselle/search?query=%EB%A7%A4%EC%9D%BC%20%EC%A1%B0%EA%B8%88%EC%94%A9%2C%20%EB%B0%9C%EB%A0%88" target="_blank" rel="noopener noreferrer">매일 조금씩, 발레</a>
+          <a class="tag" href="https://www.youtube.com/@eungiselle/search?query=%EC%B7%A8%EB%AF%B8%EB%B0%9C%EB%A0%88" target="_blank" rel="noopener noreferrer">취미발레</a>
+          <a class="tag" href="https://www.youtube.com/@eungiselle/search?query=ballet" target="_blank" rel="noopener noreferrer">ballet</a>
+          <a class="tag" href="https://www.youtube.com/@eungiselle/search?query=%EB%B0%9C%EB%A0%88" target="_blank" rel="noopener noreferrer">발레</a>
+          <a class="tag" href="https://www.youtube.com/@eungiselle/search?query=%EC%84%B1%EC%9D%B8%EB%B0%9C%EB%A0%88" target="_blank" rel="noopener noreferrer">성인발레</a>
+          <a class="tag" href="https://www.youtube.com/@eungiselle/search?query=%EB%B0%9C%EB%A0%88%EB%B8%8C%EC%9D%B4%EB%A1%9C%EA%B7%B8" target="_blank" rel="noopener noreferrer">발레브이로그</a>
+          <a class="tag" href="https://www.youtube.com/@eungiselle/search?query=%EB%B0%9C%EB%A0%88%EB%B3%B5" target="_blank" rel="noopener noreferrer">발레복</a>
+          <a class="tag" href="https://www.youtube.com/@eungiselle/search?query=%EB%B0%9C%EB%A0%88%EC%BD%94%EB%94%94" target="_blank" rel="noopener noreferrer">발레코디</a>
+          <a class="tag" href="https://www.youtube.com/@eungiselle/search?query=%ED%86%A0%EC%8A%88%EC%A6%88" target="_blank" rel="noopener noreferrer">토슈즈</a>
+          <a class="tag" href="https://www.youtube.com/@eungiselle/search?query=pointe%20shoes" target="_blank" rel="noopener noreferrer">pointe shoes</a>
+          <a class="tag" href="https://www.youtube.com/@eungiselle/search?query=%EA%B0%9C%EC%9D%B8%EB%A0%88%EC%8A%A8" target="_blank" rel="noopener noreferrer">개인레슨</a>
+          <a class="tag" href="https://www.youtube.com/@eungiselle/search?query=%EC%A7%81%EC%9E%A5%EC%9D%B8%EB%B0%9C%EB%A0%88" target="_blank" rel="noopener noreferrer">직장인발레</a>
+          <a class="tag" href="https://www.youtube.com/@eungiselle/search?query=vlog" target="_blank" rel="noopener noreferrer">vlog</a>
+          <a class="tag" href="https://www.youtube.com/@eungiselle/search?query=class" target="_blank" rel="noopener noreferrer">class</a>
+          <a class="tag" href="https://www.youtube.com/@eungiselle/search?query=OOTD" target="_blank" rel="noopener noreferrer">OOTD</a>
+          <a class="tag" href="https://www.youtube.com/@eungiselle/search?query=%EC%B7%A8%EB%AF%B8%EC%B6%94%EC%B2%9C" target="_blank" rel="noopener noreferrer">취미추천</a>
+          <a class="tag" href="https://www.youtube.com/@eungiselle/search?query=%EB%B8%8C%EC%9D%B4%EB%A1%9C%EA%B7%B8" target="_blank" rel="noopener noreferrer">브이로그</a>
+          <a class="tag" href="https://www.youtube.com/@eungiselle/search?query=%EC%9D%BC%EC%83%81" target="_blank" rel="noopener noreferrer">일상</a>
+          <a class="tag" href="https://www.youtube.com/@eungiselle/search?query=Balletvlog" target="_blank" rel="noopener noreferrer">Balletvlog</a>
+          <a class="tag" href="https://www.youtube.com/@eungiselle/search?query=balletwear" target="_blank" rel="noopener noreferrer">balletwear</a>
+          <a class="tag" href="https://www.youtube.com/@eungiselle/search?query=%EC%B7%A8%EB%B0%9C" target="_blank" rel="noopener noreferrer">취발</a>
+          <a class="tag" href="https://www.youtube.com/@eungiselle/search?query=%EB%B0%9C%EB%A0%88%EB%B3%B5%EC%B6%94%EC%B2%9C" target="_blank" rel="noopener noreferrer">발레복추천</a>
+          <a class="tag" href="https://www.youtube.com/@eungiselle/search?query=%EC%84%B1%EC%9D%B8%EC%B7%A8%EB%AF%B8%EB%B0%9C%EB%A0%88" target="_blank" rel="noopener noreferrer">성인취미발레</a>
+          <a class="tag" href="https://www.youtube.com/@eungiselle/search?query=Plie" target="_blank" rel="noopener noreferrer">Plie</a>
+          <a class="tag" href="https://www.youtube.com/@eungiselle/search?query=%EB%B0%9C%EB%A0%88%EB%8B%A4%EC%9D%B4%EC%96%B4%ED%8A%B8" target="_blank" rel="noopener noreferrer">발레다이어트</a>
+          <a class="tag" href="https://www.youtube.com/@eungiselle/search?query=%EC%A7%81%EC%9E%A5%EC%9D%B8%20%EC%B7%A8%EB%AF%B8" target="_blank" rel="noopener noreferrer">직장인 취미</a>
+          <a class="tag" href="https://www.youtube.com/@eungiselle/search?query=%EC%84%B1%EC%9D%B8%EB%B0%9C%EB%A0%88%EB%B8%8C%EC%9D%B4%EB%A1%9C%EA%B7%B8" target="_blank" rel="noopener noreferrer">성인발레브이로그</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="문의">
+      <div class="container">
+        <h2 class="section-heading">협업 문의</h2>
+        <div class="glass">
+          <p class="contact-body">브랜드 협업, 제품 협찬, 기타 문의는<br>아래 이메일로 연락 주세요 🎀</p>
+          <a href="mailto:eungiselle@gmail.com" class="contact-email">eungiselle@gmail.com</a>
+          <p class="contact-note">빠른 시일 내에 답장 드릴게요 ✉️</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-icons">
+      <a href="https://www.youtube.com/@eungiselle" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/eungiselle" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@eungiselle" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
+      </a>
+      <a href="https://m.blog.naver.com/liveyourdreams" target="_blank" rel="noopener noreferrer" aria-label="Blog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+      </a>
+    </div>
+    <p class="footer-copy">© 2025 eungiselle</p>
+    <p class="footer-tagline">매일 조금씩, 발레</p>
+    <a href="#" class="footer-top">↑ 맨 위로</a>
+  </footer>
+
+  <script>
+    // Hero entrance animation
+    window.addEventListener('DOMContentLoaded', () => {
+      const hero = document.getElementById('heroSection');
+      const delays = [
+        ['.hero-eyebrow', 200],
+        ['.hero-name',    450],
+        ['.hero-tagline', 750],
+        ['.hero-icons',  1050],
+      ];
+      delays.forEach(([sel, delay]) => {
+        setTimeout(() => {
+          const el = hero.querySelector(sel);
+          if (el) {
+            hero.classList.add('hero-visible');
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
+          }
+        }, delay);
+      });
+    });
+
+    // Floating nav on scroll
+    const nav = document.getElementById('floatingNav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 80) nav.classList.add('visible');
+      else nav.classList.remove('visible');
+    }, { passive: true });
+
+    // Section entrance observer
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          sectionObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('section').forEach(s => sectionObserver.observe(s));
+
+    // Tag stagger animation
+    const tagObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const tags = entry.target.querySelectorAll('.tag');
+          tags.forEach((tag, i) => {
+            tag.style.transitionDelay = (i * 0.04) + 's';
+            tag.classList.add('visible');
+          });
+          tagObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    const tagCloud = document.getElementById('tagCloud');
+    if (tagCloud) tagObserver.observe(tagCloud);
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
